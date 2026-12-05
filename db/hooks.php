@@ -29,4 +29,9 @@ $callbacks = [
         'callback' => [\mod_avatar\util::class, 'include_myavatars_usermenu'],
         'priority' => 500,
     ],
+    [
+        // The primary avatar as the pilot of the HUD of the level maps of format_levels, when it is installed.
+        'hook' => \format_levels\hook\hud_widgets::class,
+        'callback' => [\mod_avatar\local\levels_hud::class, 'add_pilot'],
+    ],
 ];

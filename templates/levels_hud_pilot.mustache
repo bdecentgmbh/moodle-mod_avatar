@@ -1,0 +1,67 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template mod_avatar/levels_hud_pilot
+
+    The primary avatar of a learner as the pilot of the HUD of the level maps of format_levels. A click opens the page of
+    the avatar in a popup; without JavaScript, the link opens the page.
+
+    Example context (json):
+    {
+        "avatarid": 4,
+        "name": "Nova",
+        "image": "http://moodleurl/pluginfile.php/1/mod_avatar/avatarthumbnail2/4/nova.png",
+        "variant": 2,
+        "total": 3,
+        "pips": [{"reached": true}, {"reached": true}, {"reached": false}],
+        "label": "Your avatar Nova, level 2 of 3",
+        "url": "http://moodleurl/mod/avatar/view_avatar.php?avatarid=4",
+        "details": "<div>Nova</div>"
+    }
+}}
+<a class="mod-avatar-levels-hud" href="{{url}}" data-action="mod-avatar-hud-open" data-avatarid="{{avatarid}}"
+    data-variant="{{variant}}" aria-label="{{label}}" title="{{label}}" id="mod-avatar-levels-hud-{{uniqid}}">
+    <img class="levels-hud-avatar" src="{{image}}" alt="">
+    <span class="mod-avatar-levels-hud-text" aria-hidden="true">
+        <span class="levels-hud-pilotname">{{name}}</span>
+        {{#pips.0}}
+        <span class="mod-avatar-levels-hud-pips">
+            {{#pips}}<span class="mod-avatar-levels-hud-pip{{#reached}} is-reached{{/reached}}"></span>{{/pips}}
+        </span>
+        {{/pips.0}}
+    </span>
+</a>
+<template id="mod-avatar-levels-hud-details-{{uniqid}}">{{{details}}}</template>
+{{#js}}
+require(['core/modal'], function(Modal) {
+    var link = document.getElementById('mod-avatar-levels-hud-{{uniqid}}');
+    var details = document.getElementById('mod-avatar-levels-hud-details-{{uniqid}}');
+    if (!link || !details) {
+        return;
+    }
+    link.addEventListener('click', function(e) {
+        e.preventDefault();
+        Modal.create({
+            title: {{#quote}}{{name}}{{/quote}},
+            body: details.innerHTML,
+            large: true,
+            show: true,
+            removeOnClose: true
+        });
+    });
+});
+{{/js}}

@@ -76,6 +76,15 @@ $callbacks = [
 ];
 ```
 
+### Hooks of other plugins
+
+When the course format Levels (format_levels, with its HUD) is installed, the primary avatar of a learner is the pilot of
+the HUD of the immersive level maps, through the hook `\format_levels\hook\hud_widgets`
+(`local\levels_hud::add_pilot()`, widget `output\levels_hud_pilot`, template `mod_avatar/levels_hud_pilot`). It shows
+the image of the level reached, the name and the levels as pips; a click opens the page of the avatar in a popup.
+Learners without a primary avatar keep the pilot of the HUD. Without format_levels the hook is never dispatched, so
+neither plugin depends on the other.
+
 ## Writing an addon
 
 - Folder `mod/avatar/addon/<name>`, component `avataraddon_<name>`, with the usual `version.php`
