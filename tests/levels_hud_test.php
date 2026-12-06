@@ -79,5 +79,14 @@ final class levels_hud_test extends \advanced_testcase {
         local\levels_hud::add_pilot($hook);
         $this->assertSame('mod_avatar_pilot', $hook->get_pilot()['name']);
         $this->assertInstanceOf(levels_hud_pilot::class, $hook->get_pilot()['widget']);
+
+        // Where the format draws a badge on the pilot, the stage is the badge and the widget has no dots.
+        if (method_exists($hook, 'get_pilot_badge') && $hook->get_pilot_badge()) {
+            global $PAGE;
+            $this->assertSame('mod_avatar_stage', $hook->get_pilot_badge()['name']);
+            $this->assertMatchesRegularExpression('~^\\d+/\\d+$~', $hook->get_pilot_badge()['text']);
+            $data = $hook->get_pilot()['widget']->export_for_template($PAGE->get_renderer('core'));
+            $this->assertSame([], $data['pips']);
+        }
     }
 }

@@ -31,6 +31,9 @@ use renderer_base;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class levels_hud_pilot implements named_templatable, renderable {
+    /** @var bool Whether the HUD shows the stage as a badge on the pilot, so the widget has no dots. */
+    protected $badge = false;
+
     /**
      * Constructor.
      *
@@ -70,6 +73,25 @@ class levels_hud_pilot implements named_templatable, renderable {
     }
 
     /**
+     * Whether the HUD shows the stage of the avatar as a badge on the pilot.
+     *
+     * @param bool $badge
+     * @return void
+     */
+    public function set_badge(bool $badge): void {
+        $this->badge = $badge;
+    }
+
+    /**
+     * Get the stage of the avatar: the variant the learner reached, of all variants.
+     *
+     * @return array variant and total.
+     */
+    public function get_stage(): array {
+        return ['variant' => (int) $this->useravatar->variant, 'total' => max(1, (int) $this->avatar->variants)];
+    }
+
+    /**
      * Export the pilot: image, name, level, and the page of the avatar for the popup.
      *
      * @param renderer_base $output
@@ -91,7 +113,7 @@ class levels_hud_pilot implements named_templatable, renderable {
             'image' => (string) $info->get_thumbnail_image_url(),
             'variant' => $variant,
             'total' => $total,
-            'pips' => $total > 1 ? $pips : [],
+            'pips' => $total > 1 && !$this->badge ? $pips : [],
             'label' => get_string('levelshudpilot', 'mod_avatar', $a),
             'url' => (new \moodle_url('/mod/avatar/view_avatar.php', ['avatarid' => $this->avatar->id]))->out(false),
             'details' => $output->render_from_template('mod_avatar/avatar_info', $details),

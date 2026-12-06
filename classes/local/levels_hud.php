@@ -27,15 +27,26 @@ class levels_hud {
     /**
      * Show the primary avatar of the learner as the pilot of the HUD, instead of the picture of the user.
      *
-     * Learners without a primary avatar keep the pilot of the HUD.
+     * Learners without a primary avatar keep the pilot of the HUD. Where the format draws a badge on the pilot, the stage
+     * of the avatar is the badge, such as 1/3, instead of dots under its name.
      *
      * @param \format_levels\hook\hud_widgets $hook
      * @return void
      */
     public static function add_pilot(\format_levels\hook\hud_widgets $hook): void {
         $pilot = \mod_avatar\output\levels_hud_pilot::for_user((int) $hook->user->id);
-        if ($pilot) {
-            $hook->set_pilot('mod_avatar_pilot', $pilot);
+        if (!$pilot) {
+            return;
         }
+        $stage = $pilot->get_stage();
+        if ($stage['total'] > 1 && method_exists($hook, 'set_pilot_badge')) {
+            $hook->set_pilot_badge(
+                'mod_avatar_stage',
+                $stage['variant'] . '/' . $stage['total'],
+                get_string('levelshudstage', 'mod_avatar', $stage)
+            );
+            $pilot->set_badge(true);
+        }
+        $hook->set_pilot('mod_avatar_pilot', $pilot);
     }
 }
