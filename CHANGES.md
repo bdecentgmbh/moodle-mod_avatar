@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1 R3 (2026120600)
+
+- HUD of Level Maps: with the course format Levels, the HUD of the immersive level maps shows the learner's primary
+  avatar as its pilot, with the level reached; a click opens the avatar in a popup (AVA-286). Where the format draws a
+  badge on the pilot, the level reached is the badge, such as 1/3, instead of dots under the name.
+
 ## 1.1 R2 (2026102001)
 
 - Collection limits and capacities hold for concurrent requests: the checks and the collection run
