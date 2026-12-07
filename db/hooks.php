@@ -21,6 +21,7 @@
  * @copyright  2025 bdecent GmbH <https://bdecent.de>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 defined('MOODLE_INTERNAL') || die();
 
 $callbacks = [
@@ -28,5 +29,10 @@ $callbacks = [
         'hook' => core_user\hook\extend_user_menu::class, // Extend the user menu and include my avatars.
         'callback' => [\mod_avatar\util::class, 'include_myavatars_usermenu'],
         'priority' => 500,
+    ],
+    [
+        // The primary avatar as the pilot of the HUD of the level maps of format_levels, when it is installed.
+        'hook' => \format_levels\hook\hud_widgets::class,
+        'callback' => [\mod_avatar\local\levels_hud::class, 'add_pilot'],
     ],
 ];
